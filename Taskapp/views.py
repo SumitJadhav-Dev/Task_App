@@ -67,8 +67,7 @@ def deletetask_view(request,id):
     deletetask = Tasklist.objects.get(id=id)
     deletetask.delete()
     return redirect('task')
-
-    
+   
 #task Page
 @login_required # Login Process complete then redirect Task.html Page
 def task_view(request):
