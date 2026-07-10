@@ -60,6 +60,7 @@ def updatetask_view(request,id):
     else:
         return render(request,'update.html',{'updatetask':updatetask})
 
+# Delete Task :-
 def deletetask_view(request,id):
     deletetask = Tasklist.objects.get(id=id)
     deletetask.delete()

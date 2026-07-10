@@ -10,5 +10,4 @@ urlpatterns = [
     path('add/',views.addtask_view,name="addtask"),
     path('update/<int:id>/',views.updatetask_view,name='update'),
     path('delete/<int:id>/',views.deletetask_view,name='delete'),
-
 ]
