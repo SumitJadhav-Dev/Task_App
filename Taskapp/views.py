@@ -48,8 +48,9 @@ def addtask_view(request):
     else:
         return render(request,'addtask.html')
 
-@login_required   
+  
 # Update task :-
+@login_required 
 def updatetask_view(request,id):
     updatetask = Tasklist.objects.get(id=id)
     if request.method == 'POST':
@@ -61,6 +62,7 @@ def updatetask_view(request,id):
         return render(request,'update.html',{'updatetask':updatetask})
 
 # Delete Task :-
+@login_required 
 def deletetask_view(request,id):
     deletetask = Tasklist.objects.get(id=id)
     deletetask.delete()
