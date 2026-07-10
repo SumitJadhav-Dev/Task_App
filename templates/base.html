@@ -17,6 +17,21 @@
             padding: 0 1rem;
         }
 
+        .navlist{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        p{
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: white;
+            box-shadow: 0 0 10px black, inset 0 0 15px rgb(56, 1, 56);
+            padding: 5px 10px;
+        }
+
         .logo{
             font-size: 1.3rem;
             padding: 0.4rem 0.8rem;
@@ -93,6 +108,7 @@
             TASKAPP
         </div>
         <ul class="navlist">
+            <p>@ {{request.user.username}}</p>
             <a class="btn" href="{% url 'login' %}">LOGIN</a>
         </ul>
     </nav>
