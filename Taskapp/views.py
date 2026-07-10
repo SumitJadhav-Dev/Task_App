@@ -37,12 +37,6 @@ def login_view(request):
             return redirect('task')
     return render(request,'login.html')
 
-#task Page
-@login_required # Login Process complete then redirect Task.html Page
-def task_view(request):
-    tasks  = Tasklist.objects.all()
-    return render(request,'task.html',{'tasks':tasks})
-
 #AddTask Page
 def addtask_view(request):
     if request.method == 'POST':
@@ -53,3 +47,27 @@ def addtask_view(request):
         return redirect('task')
     else:
         return render(request,'addtask.html')
+
+@login_required   
+# Update task :-
+def updatetask_view(request,id):
+    updatetask = Tasklist.objects.get(id=id)
+    if request.method == 'POST':
+        updatetask.title = request.POST.get('title')
+        updatetask.description = request.POST.get('description')
+        updatetask.save()
+        return redirect('task')
+    else:
+        return render(request,'update.html',{'updatetask':updatetask})
+
+def deletetask_view(request,id):
+    deletetask = Tasklist.objects.get(id=id)
+    deletetask.delete()
+    return redirect('task')
+
+    
+#task Page
+@login_required # Login Process complete then redirect Task.html Page
+def task_view(request):
+    tasks  = Tasklist.objects.all()
+    return render(request,'task.html',{'tasks':tasks})

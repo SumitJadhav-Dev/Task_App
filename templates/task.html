@@ -34,7 +34,7 @@
         .container-task{
             text-align: center;
             height: 50%;
-            padding: 0.5rem 3rem;
+            padding: 0.9rem 3rem;
             margin-top: 10px;
             border-radius: 10px;
             background: black;
@@ -62,6 +62,19 @@
             background: navy;
             color: white;
         }
+
+        .upd-btn{
+            margin-top: 10px;
+            padding: 0.3rem 1rem;
+            background: rgb(13, 212, 13);
+            color: black;
+        }
+        .upd-btns{
+            margin-top: 10px;
+            padding: 0.3rem 0.4rem;
+            background: rgb(218, 10, 10);
+            color: black;
+        }
     </style>
 </head>
 
@@ -74,6 +87,10 @@
                 <h3>{{n.title}}</h3>
             </div>
             <h3>{{n.description}}</h3>
+            <div class="update-delete-container">
+                <a class="upd-btn" href="{% url 'update' n.id %}">Edit</a>
+                <a class="upd-btns" href="{% url 'delete' n.id %}">Delete</a>
+            </div>
         </div>
         {% endfor %}
     </div>
