@@ -50,7 +50,7 @@
             background: navy;
             color: #fff;
             border-radius: 5px;
-            transition: 0.3s ease-in;
+            transition: 0.4s ease-in;
             cursor: pointer;
         }
         .btn:hover{
@@ -70,7 +70,7 @@
             background: white;
             border-radius: 20px;
             box-shadow: 0 0 10px white;
-            animation: glow 4s ease-in-out infinite;
+            animation: glow 5s ease-in infinite;
         }
 
         @keyframes glow {
@@ -108,14 +108,14 @@
             TASKAPP
         </div>
         <ul class="navlist">
-            <p>@ {{request.user.username}}</p>
+            <p>@ {{user.username}}</p>
             <a class="btn" href="{% url 'login' %}">LOGIN</a>
         </ul>
     </nav>
 
     <div class="main-logo">
         <div class="cont">
-            <h1>CREATE_TASK APP</h1>
+            <h1>TASK_HUB</h1>
         </div>
     </div>
     
